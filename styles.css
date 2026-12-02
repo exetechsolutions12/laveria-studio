@@ -348,3 +348,9 @@
  .shop-banner-copy p{font-size:9px!important;letter-spacing:.15em!important;margin-bottom:5px!important}
  .shop-banner-copy h1{font-size:clamp(34px,8vw,46px)!important}
 }
+
+/* Use the supplied finished Shop banner artwork as-is */
+.shop-banner-finished{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;line-height:0!important}
+.shop-banner-finished::before{display:none!important;content:none!important}
+.shop-banner-finished>img{display:block!important;position:static!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0!important}
+.shop-banner-finished .shop-banner-copy{display:none!important}
