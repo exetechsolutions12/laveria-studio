@@ -31,3 +31,11 @@ if (newsletterForm) {
     newsletterForm.reset();
   });
 }
+const contactForm = document.querySelector(".contact-form");
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const message = contactForm.querySelector(".form-message");
+    if (message) message.textContent = "Thank you for your message. The contact form will be connected before launch.";
+  });
+}
