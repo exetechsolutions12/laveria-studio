@@ -231,3 +231,31 @@
 @media(max-width:640px){
   .shop-banner::before{width:62%;height:42%}
 }
+
+/* Shop collection heading typography to match the Canva reference */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap');
+.shop-intro{position:relative;z-index:3;margin-top:-1px;padding:0 8% 28px;text-align:center}
+.shop-intro .eyebrow{
+  font-family:"Canva Sans","Montserrat",Arial,sans-serif;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  color:var(--forest);
+  margin:0 0 4px;
+}
+.shop-intro h2{
+  font-family:"Westonia","Brittany Signature","Brush Script MT",cursive;
+  font-size:clamp(38px,4.4vw,58px);
+  font-weight:600;
+  line-height:1.16;
+  letter-spacing:0;
+  color:#17120f;
+  margin:0;
+}
+.shop-intro>p:last-child{display:none}
+@media(max-width:640px){
+  .shop-intro{padding:0 6% 22px}
+  .shop-intro .eyebrow{font-size:11px;letter-spacing:.16em}
+  .shop-intro h2{font-size:clamp(32px,8vw,43px)}
+}
