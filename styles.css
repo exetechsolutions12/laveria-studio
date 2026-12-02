@@ -178,3 +178,27 @@
   .shop-banner::before{height:38%}
   .shop-banner>img{width:88%;aspect-ratio:1.45;object-fit:cover}
 }
+
+/* Soft frosted peach strip layered over the Shop banner photograph */
+.shop-banner{
+  position:relative;
+  isolation:isolate;
+}
+.shop-banner::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:0;
+  right:0;
+  top:50%;
+  height:112px;
+  transform:translateY(-50%);
+  background:rgba(243,210,175,.58);
+  -webkit-backdrop-filter:blur(13px);
+  backdrop-filter:blur(13px);
+  pointer-events:none;
+}
+.shop-banner>img{z-index:1}
+@media(max-width:640px){
+  .shop-banner::before{height:76px;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+}
