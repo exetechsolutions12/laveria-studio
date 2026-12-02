@@ -365,3 +365,17 @@
 @media(max-width:640px){
   .shop-banner-finished>img{width:94%!important;max-width:none!important}
 }
+
+/* Slightly enlarge the finished Shop artwork so its peach stripe reaches both page edges */
+.shop-banner-finished{
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  overflow:hidden!important;
+}
+.shop-banner-finished>img{
+  width:100vw!important;
+  max-width:none!important;
+  height:auto!important;
+  margin:0!important;
+}
