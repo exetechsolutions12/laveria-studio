@@ -426,3 +426,36 @@
  .shop-banner-finished>img{width:92%!important;max-width:none!important}
  .shop-banner-finished::before{height:24%!important}
 }
+
+/* Match the Canva reference: centred photo with a full-width peach title band */
+.shop-banner-finished{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;
+  overflow:hidden!important;
+  background:#fffdf9!important;
+}
+.shop-banner-finished::before{
+  top:50%!important;
+  left:0!important;
+  right:0!important;
+  height:19%!important;
+  transform:translateY(-50%)!important;
+  background:#f3d2af!important;
+}
+.shop-banner-finished>img{
+  width:56%!important;
+  max-width:900px!important;
+  margin:0 auto!important;
+}
+@media(max-width:900px){
+ .shop-banner-finished>img{width:76%!important}
+ .shop-banner-finished::before{height:21%!important}
+}
+@media(max-width:640px){
+ .shop-banner-finished>img{width:92%!important}
+ .shop-banner-finished::before{height:22%!important}
+}
