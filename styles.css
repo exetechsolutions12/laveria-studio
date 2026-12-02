@@ -268,3 +268,83 @@
 .shop-banner-copy h1{margin:0;font-family:"Westonia","Allura",cursive;font-size:clamp(40px,4.5vw,66px);font-weight:700;line-height:1.08;letter-spacing:0;color:#17120f}
 .shop-intro{display:none!important}
 @media(max-width:640px){.shop-banner::before{width:78%;height:42%}.shop-banner-copy{width:75%}.shop-banner-copy p{font-size:9px;letter-spacing:.15em;margin-bottom:5px}.shop-banner-copy h1{font-size:clamp(28px,7.5vw,40px)}}
+
+/* Corrected Shop banner: full viewport width, image and text centred together */
+.shop-banner{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100vw!important;
+  min-width:100vw!important;
+  max-width:none!important;
+  flex:0 0 100vw!important;
+  height:520px!important;
+  margin-left:calc(50% - 50vw)!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#fffdf9!important;
+  isolation:isolate;
+}
+.shop-banner::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:2!important;
+  left:0!important;right:0!important;top:50%!important;
+  width:auto!important;height:42%!important;
+  transform:translateY(-50%)!important;
+  background:#f3d2af!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.shop-banner>img{
+  position:relative!important;
+  z-index:1!important;
+  display:block!important;
+  width:min(68vw,1100px)!important;
+  max-width:1100px!important;
+  height:420px!important;
+  max-height:82%!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  flex:0 1 auto!important;
+}
+.shop-banner-copy{
+  position:absolute!important;
+  z-index:3!important;
+  left:50%!important;top:50%!important;
+  right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(64vw,1000px)!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:center!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:normal!important;
+  pointer-events:none!important;
+}
+.shop-banner-copy p{
+  font-family:"Montserrat",Arial,sans-serif!important;
+  font-size:15px!important;font-weight:800!important;
+  letter-spacing:.2em!important;text-transform:uppercase!important;
+  color:#09251c!important;margin:0 0 8px!important;
+}
+.shop-banner-copy h1{
+  font-family:"Allura","Brush Script MT",cursive!important;
+  font-size:clamp(48px,5vw,72px)!important;
+  font-weight:600!important;line-height:1.05!important;
+  letter-spacing:0!important;color:#17120f!important;
+  margin:0!important;white-space:normal!important;
+}
+.shop-intro{display:none!important}
+@media(max-width:640px){
+ .shop-banner{height:340px!important}
+ .shop-banner::before{height:38%!important}
+ .shop-banner>img{width:88vw!important;height:270px!important;max-height:82%!important}
+ .shop-banner-copy{width:80vw!important}
+ .shop-banner-copy p{font-size:9px!important;letter-spacing:.15em!important;margin-bottom:5px!important}
+ .shop-banner-copy h1{font-size:clamp(34px,8vw,46px)!important}
+}
