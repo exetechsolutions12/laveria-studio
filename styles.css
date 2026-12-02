@@ -259,3 +259,12 @@
   .shop-intro .eyebrow{font-size:11px;letter-spacing:.16em}
   .shop-intro h2{font-size:clamp(32px,8vw,43px)}
 }
+
+/* Shop banner title positioned inside the translucent central panel */
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@700;800&display=swap');
+.shop-banner::before{left:50%;right:auto;top:50%;width:70%;height:38%;transform:translate(-50%,-50%);background:rgba(243,210,175,.68);-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);z-index:2}
+.shop-banner-copy{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:68%;text-align:center;line-height:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.shop-banner-copy p{margin:0 0 5px;font-family:"Canva Sans","Montserrat",Arial,sans-serif;font-size:clamp(12px,1.05vw,17px);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#09251c}
+.shop-banner-copy h1{margin:0;font-family:"Westonia","Allura",cursive;font-size:clamp(40px,4.5vw,66px);font-weight:700;line-height:1.08;letter-spacing:0;color:#17120f}
+.shop-intro{display:none!important}
+@media(max-width:640px){.shop-banner::before{width:78%;height:42%}.shop-banner-copy{width:75%}.shop-banner-copy p{font-size:9px;letter-spacing:.15em;margin-bottom:5px}.shop-banner-copy h1{font-size:clamp(28px,7.5vw,40px)}}
