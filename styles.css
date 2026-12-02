@@ -576,3 +576,18 @@
  .nav-dropdown-menu a{padding:10px 14px;white-space:normal}
  .nav-dropdown-menu .shop-all-link{margin-top:5px}
 }
+
+
+/* Refine Shop dropdown alignment and remove the awkward gap beneath the nav */
+.main-nav{align-items:center}
+.nav-dropdown{align-self:stretch}
+.nav-dropdown-toggle{height:100%;align-items:center;line-height:1;white-space:nowrap}
+.nav-dropdown-menu{top:100%;left:-18px;margin-top:0}
+.nav-dropdown-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+@media(max-width:640px){
+ .main-nav{align-items:stretch}
+ .nav-dropdown{align-self:auto}
+ .nav-dropdown-toggle{height:auto;min-height:24px}
+ .nav-dropdown-menu{top:auto;left:auto;margin-top:10px}
+ .nav-dropdown-menu::before{display:none}
+}
