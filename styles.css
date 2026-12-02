@@ -23,3 +23,6 @@
   .hero-art.hero-photo{height:auto;min-height:0;margin-top:24px;overflow:hidden}
   .hero-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
 }
+
+/* Slightly lower the header logo for better vertical alignment */
+.brand-logo{transform:translateY(8px)}
