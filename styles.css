@@ -49,7 +49,21 @@
 .personalisation-options{padding:65px 8%;background:#faf5ef}.personalisation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.personalisation-grid article{padding:28px 25px;border-top:1px solid #cdbca9}.personalisation-grid article>span{font:italic 20px var(--serif);color:#a36a35}.personalisation-grid h3{font:400 22px var(--serif);margin:18px 0 10px}.personalisation-grid p{font-size:11px;line-height:1.9;color:var(--muted);margin:0}.personalisation-cta{text-align:center;padding:75px 8%}.personalisation-cta>p:not(.eyebrow){font-size:12px;line-height:1.8;color:var(--muted);margin:18px auto 25px}
 @media(max-width:700px){.contact-content,.personalisation-intro{grid-template-columns:1fr;padding:55px 7%;gap:35px}.personalisation-options{padding:55px 7%}.personalisation-grid{grid-template-columns:1fr;gap:8px}.personalisation-grid article{padding:22px 5px}.personalisation-cta{padding:55px 7%}}
 
-/* Shop page photographic banner */
+
 .shop-banner{width:100%;height:clamp(360px,55vw,690px);overflow:hidden;background:var(--peach);line-height:0}
 .shop-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:640px){.shop-banner{height:auto;aspect-ratio:3/2}.shop-banner img{object-fit:cover}}
+
+/* Shop page banner — centred, slightly smaller, with a soft ribbon detail */
+.shop-banner{position:relative;width:92%;max-width:1420px;height:clamp(330px,39vw,500px);margin:28px auto 0;overflow:visible;background:var(--peach);line-height:0}
+.shop-banner>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:1px}
+.shop-ribbon{position:absolute;left:50%;bottom:-25px;transform:translateX(-50%);width:176px;height:72px;z-index:2;filter:drop-shadow(0 5px 5px #513a2b22)}
+.ribbon-loop,.ribbon-tail,.ribbon-knot{position:absolute;display:block}
+.ribbon-loop{top:8px;width:64px;height:37px;background:linear-gradient(145deg,#f9dfd0 0%,#eebda8 48%,#f8d9ca 100%);border:1px solid #e6b39e}
+.ribbon-loop-left{left:20px;transform:rotate(22deg);border-radius:75% 25% 65% 35%}
+.ribbon-loop-right{right:20px;transform:rotate(-22deg);border-radius:25% 75% 35% 65%}
+.ribbon-knot{left:76px;top:20px;width:25px;height:25px;border-radius:6px;background:linear-gradient(90deg,#e6b19b,#f9dfd0 50%,#dfa68e);z-index:3}
+.ribbon-tail{top:37px;width:38px;height:34px;background:linear-gradient(110deg,#f4d0bf,#e6ae98);clip-path:polygon(0 0,100% 0,78% 100%,50% 78%,20% 100%)}
+.ribbon-tail-left{left:49px;transform:rotate(17deg)}
+.ribbon-tail-right{right:49px;transform:rotate(-17deg)}
+@media(max-width:640px){.shop-banner{width:94%;height:auto;aspect-ratio:1.55;margin-top:18px}.shop-banner>img{object-fit:cover}.shop-ribbon{transform:translateX(-50%) scale(.78);bottom:-22px}}
