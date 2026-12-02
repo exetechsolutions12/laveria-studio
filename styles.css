@@ -354,3 +354,14 @@
 .shop-banner-finished::before{display:none!important;content:none!important}
 .shop-banner-finished>img{display:block!important;position:static!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0!important}
 .shop-banner-finished .shop-banner-copy{display:none!important}
+
+/* Slightly reduce and centre the finished Shop banner artwork */
+.shop-banner-finished>img{
+  width:90%!important;
+  max-width:1000px!important;
+  height:auto!important;
+  margin:0 auto!important;
+}
+@media(max-width:640px){
+  .shop-banner-finished>img{width:94%!important;max-width:none!important}
+}
