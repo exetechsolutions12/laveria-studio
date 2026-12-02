@@ -556,3 +556,23 @@
 /* Shop collection titles: larger serif headings to give each collection more presence */
 .shop-page-grid .collection-meta h3{font-family:var(--serif);font-size:20px;font-weight:400;line-height:1.25;letter-spacing:-.02em;color:var(--forest)}
 @media(max-width:640px){.shop-page-grid .collection-meta h3{font-size:17px}}
+
+
+/* Shop navigation dropdown */
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-dropdown-toggle{display:flex;align-items:center;gap:7px;padding:8px 0;border:0;background:transparent;color:var(--forest);font-family:"Droid Serif",Georgia,serif;font-size:16px;font-weight:400;letter-spacing:.055em;cursor:pointer}
+.dropdown-chevron{font-family:var(--sans);font-size:16px;transition:transform .2s}
+.nav-dropdown.open .dropdown-chevron{transform:rotate(180deg)}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 22px);left:-20px;min-width:255px;padding:10px 0;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 32px rgba(57,49,46,.12);z-index:20}
+.nav-dropdown.open .nav-dropdown-menu{display:block}
+.nav-dropdown-menu a{display:block;padding:12px 20px;color:var(--forest);font-family:var(--sans);font-size:12px;letter-spacing:.01em;text-transform:none;text-decoration:none;white-space:nowrap}
+.nav-dropdown-menu a:hover{background:var(--ivory);opacity:1}
+.nav-dropdown-menu .shop-all-link{margin-top:7px;padding-top:15px;border-top:1px solid var(--line);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){.nav-dropdown-toggle{font-size:14px}}
+@media(max-width:640px){
+ .nav-dropdown{display:block;width:100%}
+ .nav-dropdown-toggle{font-size:16px;padding:0}
+ .nav-dropdown-menu{position:static;min-width:0;width:100%;margin-top:12px;border:0;border-left:1px solid var(--line);box-shadow:none;background:transparent;padding:0 0 0 10px}
+ .nav-dropdown-menu a{padding:10px 14px;white-space:normal}
+ .nav-dropdown-menu .shop-all-link{margin-top:5px}
+}
