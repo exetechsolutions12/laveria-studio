@@ -26,3 +26,6 @@
 
 /* Slightly lower the header logo for better vertical alignment */
 .brand-logo{transform:translateY(8px)}
+
+/* Main navigation: larger text in the Laveria forest green */
+.main-nav a{font-size:14px;color:#09251c;font-weight:500}
