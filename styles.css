@@ -202,3 +202,14 @@
 @media(max-width:640px){
   .shop-banner::before{height:76px;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 }
+
+/* Revert the frosted overlay: restore the solid peach stripe behind the image */
+.shop-banner::before{
+  background:#f3d2af;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  height:42%;
+}
+@media(max-width:640px){
+  .shop-banner::before{height:38%}
+}
