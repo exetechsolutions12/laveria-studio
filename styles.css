@@ -32,6 +32,6 @@
 
 /* Refined upper-case navigation, positioned nearer to the shopping bag */
 .main-nav{margin-left:auto;margin-right:34px;gap:25px}
-.main-nav a{font-family:"TeX Gyre Termes","Times New Roman",serif;font-size:16px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;color:#09251c}
+.main-nav a{font-family:"TeX Gyre Termes","Times New Roman",serif;font-size:16px;font-weight:400;letter-spacing:.055em;text-transform:uppercase;color:#09251c}
 @media(max-width:900px){.main-nav{margin-right:20px;gap:16px}.main-nav a{font-size:14px}}
 @media(max-width:640px){.main-nav{margin:0}.main-nav a{font-size:16px}}
