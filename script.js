@@ -39,3 +39,25 @@ if (contactForm) {
     if (message) message.textContent = "Thank you for your message. The contact form will be connected before launch.";
   });
 }
+
+
+const shopDropdown = document.querySelector(".nav-dropdown");
+const shopDropdownToggle = document.querySelector(".nav-dropdown-toggle");
+if (shopDropdown && shopDropdownToggle) {
+  shopDropdownToggle.addEventListener("click", () => {
+    const isOpen = shopDropdown.classList.toggle("open");
+    shopDropdownToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", (event) => {
+    if (!shopDropdown.contains(event.target)) {
+      shopDropdown.classList.remove("open");
+      shopDropdownToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      shopDropdown.classList.remove("open");
+      shopDropdownToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
