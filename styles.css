@@ -518,3 +518,36 @@
   .shop-banner-finished>img{width:94%!important}
   .shop-banner-finished::before{height:26%!important}
 }
+
+
+/* Final Shop banner: use the supplied finished artwork without extra overlays or bands */
+.shop-banner-finished{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  margin-left:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  line-height:0!important;
+}
+.shop-banner-finished::before{
+  content:none!important;
+  display:none!important;
+}
+.shop-banner-finished>img{
+  display:block!important;
+  position:static!important;
+  z-index:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  object-fit:contain!important;
+  aspect-ratio:auto!important;
+}
