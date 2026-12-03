@@ -600,3 +600,18 @@
 
 /* Homepage brand statement uses the same Droid Serif typeface as the main navigation */
 .hero h1.hero-brand-heading{font-family:"Droid Serif",Georgia,serif;font-style:normal;font-weight:400;letter-spacing:-.035em;color:var(--forest)}
+
+
+/* Homepage hero: improve copy alignment and readability */
+@media(min-width:901px){
+  .hero-copy{transform:translateX(28px)}
+}
+.hero-copy .eyebrow{font-size:11px;letter-spacing:.19em}
+.hero-copy .hero-intro{font-size:15px;line-height:1.85;max-width:440px}
+.hero-copy .hero-note{font-size:14px}
+.hero-copy .button{font-size:11px;padding:16px 22px}
+@media(max-width:640px){
+  .hero-copy .eyebrow{font-size:10px}
+  .hero-copy .hero-intro{font-size:14px}
+  .hero-copy .hero-note{font-size:13px}
+}
