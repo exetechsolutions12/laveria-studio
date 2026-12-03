@@ -591,3 +591,8 @@
  .nav-dropdown-menu{top:auto;left:auto;margin-top:10px}
  .nav-dropdown-menu::before{display:none}
 }
+
+
+/* Greeting Cards collection photograph */
+.collection-visual.collection-photo{overflow:hidden;}
+.collection-visual.collection-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
