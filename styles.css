@@ -596,3 +596,7 @@
 /* Greeting Cards collection photograph */
 .collection-visual.collection-photo{overflow:hidden;background:#f8eadc;}
 .collection-visual.collection-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
+
+
+/* Homepage brand statement uses the same Droid Serif typeface as the main navigation */
+.hero h1.hero-brand-heading{font-family:"Droid Serif",Georgia,serif;font-style:normal;font-weight:400;letter-spacing:-.035em;color:var(--forest)}
