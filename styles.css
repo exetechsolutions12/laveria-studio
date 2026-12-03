@@ -615,3 +615,10 @@
   .hero-copy .hero-intro{font-size:14px}
   .hero-copy .hero-note{font-size:13px}
 }
+
+
+/* Keep the homepage headline to two balanced lines on desktop */
+@media(min-width:901px){
+  .hero-copy{max-width:none}
+  .hero h1.hero-brand-heading{max-width:620px;width:100%;font-size:clamp(54px,4.45vw,68px)}
+}
