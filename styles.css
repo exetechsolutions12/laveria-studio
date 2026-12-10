@@ -622,3 +622,22 @@
   .hero-copy{max-width:none}
   .hero h1.hero-brand-heading{max-width:620px;width:100%;font-size:clamp(54px,4.45vw,68px)}
 }
+
+
+/* Bring the original deep forest green further through the Laveria homepage */
+.hero{background:#e6e9dd}
+.hero h1 em,.personalise h2 em,.about-strip h2 em,.newsletter h2 em{color:#09251c}
+.eyebrow{color:#526354}
+.hero-art .art-sun{background:#aab7a2;opacity:.72}
+.hero-card{border-color:#dce2d7}
+.card-small{color:#526354}
+.card-rule{background:#09251c}
+.card-name,.card-sprig{color:#09251c}
+.featured{background:#e6e9dd}
+.personalise{background:#f1f4ec}
+.personalise .eyebrow{color:#526354}
+.button-outline{border-color:#09251c;color:#09251c}
+.button-outline:hover{background:#09251c;color:#fffaf3}
+.text-link{border-color:#09251c}
+.site-footer{background:#09251c}
+@media(max-width:640px){.hero{background:#e6e9dd}}
