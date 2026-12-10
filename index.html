@@ -3,125 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Laveria Studio creates thoughtful personalised print, greeting cards, invitations and stationery.">
-  <meta name="theme-color" content="#09251c">
-  <title>Laveria Studio | Personalised Print &amp; Design</title>
+  <meta name="description" content="Laveria Studio creates thoughtful greeting cards, invitations, wedding stationery and personalised paper goods.">
+  <meta name="theme-color" content="#183c30">
+  <title>Laveria Studio | Paper, made personal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Italiana&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home-rethink.css">
 </head>
-<body id="top">
-  <div class="announcement">Thoughtful details, made personal <span>✳</span> Discover Laveria Studio</div>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Laveria Studio home">
-      <img class="brand-logo" src="laveria-main-logo.jpg" alt="Laveria Studio — Personalised Print &amp; Design">
-    </a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">SHOP <span class="dropdown-chevron">⌄</span></button><div class="nav-dropdown-menu"><a href="greeting-cards.html">Greeting Cards</a><a href="invitations.html">Invitations &amp; Celebrations</a><a href="wedding.html">Wedding Stationery</a><a href="paper-goods.html">Personalised Paper Goods</a><a class="shop-all-link" href="shop.html">Shop All</a></div></div><a href="personalisation.html">PERSONALISATION</a><a href="contact.html">CONTACT</a></nav>
-    <a class="bag-link" href="shop.html" aria-label="Shopping bag (demo)">Bag <span>0</span></a>
+<body class="laveria-home" id="top">
+  <div class="lh-topline"><span>Thoughtful paper goods, made personal</span><span class="lh-top-star">✳</span><a href="shop.html">Discover the collections&nbsp; ↗</a></div>
+  <header class="lh-header">
+    <a class="lh-logo" href="index.html" aria-label="Laveria Studio home"><img src="assets/images/laveria-main-logo.jpg" alt="Laveria Studio"></a>
+    <button class="menu-toggle lh-menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav lh-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">Our story</a>
+      <div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Shop <span class="dropdown-chevron">⌄</span></button><div class="nav-dropdown-menu"><a href="greeting-cards.html">Greeting Cards</a><a href="invitations.html">Invitations &amp; Celebrations</a><a href="wedding.html">Wedding Stationery</a><a href="paper-goods.html">Personalised Paper Goods</a><a class="shop-all-link" href="shop.html">Shop All</a></div></div>
+      <a href="personalisation.html">Personalisation</a><a href="contact.html">Contact</a>
+    </nav>
+    <a class="lh-bag" href="shop.html">Bag <span>0</span></a>
   </header>
 
   <main>
-    <section class="hero" id="home-hero">
-      <div class="hero-copy">
-        <p class="eyebrow">PERSONALISED PRINT &amp; DESIGN</p>
-        <h1 class="hero-brand-heading">The art of making moments personal.</h1>
-        <p class="hero-intro">From greeting cards and invitations to wedding stationery and personalised paper goods, discover beautiful print for the moments that matter.</p>
-        <a class="button button-dark" href="shop.html">Explore the collection <span>↗</span></a>
-        <div class="hero-note"><span class="note-line"></span> Beautifully made for life's special moments</div>
+    <section class="lh-hero">
+      <div class="lh-hero-copy">
+        <p class="lh-kicker"><span></span> THE LAVERIA STUDIO</p>
+        <h1>Paper for<br>the moments<br><em>that matter.</em></h1>
+        <p class="lh-lede">A little something lovely, made just for them. Discover considered cards, invitations and personal paper details for life's best occasions.</p>
+        <a class="lh-link-button" href="shop.html">Explore the collections <span>↗</span></a>
+        <p class="lh-handnote">Made with care, finished with feeling.</p>
       </div>
-      <div class="hero-art hero-photo">
-        <img src="assets/images/home-page-image.jpg" alt="Laveria Studio personalised birthday greeting cards styled on an espresso wood surface">
-      </div>
-    </section>
-
-    <section class="intro-strip">
-      <p>Little details can make a big moment.</p>
-      <span>✳</span>
-      <p>Designed to feel like yours.</p>
-      <span>✳</span>
-      <p>Made to be remembered.</p>
-    </section>
-
-    <section class="section collections" id="collections">
-      <div class="section-heading">
-        <div><p class="eyebrow">FIND SOMETHING LOVELY</p><h2>Shop by collection</h2></div>
-        <a class="text-link" href="shop.html">Browse all collections ↗</a>
-      </div>
-      <div class="collection-grid">
-        <a class="collection-card collection-birthday" href="greeting-cards.html">
-          <div class="collection-visual collection-photo"><img src="assets/images/greeting-cards-collection.webp" alt="A selection of Laveria Studio greeting cards"></div>
-          <div class="collection-meta"><div><h3>Greeting cards</h3><p>For all of life's little celebrations</p></div><span>↗</span></div>
-        </a>
-        <a class="collection-card collection-invites" href="invitations.html">
-          <div class="collection-visual collection-photo"><img src="assets/images/invitations-collection.webp" alt="Personalised invitations and celebration stationery"></div>
-          <div class="collection-meta"><div><h3>Invitations</h3><p>Set the tone for something special</p></div><span>↗</span></div>
-        </a>
-        <a class="collection-card collection-stationery" href="wedding.html">
-          <div class="collection-visual collection-photo"><img src="assets/images/wedding-stationery-collection.webp" alt="Wedding stationery collection"></div>
-          <div class="collection-meta"><div><h3>Personalised stationery</h3><p>Everyday pieces, made your own</p></div><span>↗</span></div>
-        </a>
-        <a class="collection-card collection-gifts" href="paper-goods.html">
-          <div class="collection-visual collection-photo"><img src="assets/images/shop-banner.webp" alt="Personalised paper goods and thoughtful stationery"></div>
-          <div class="collection-meta"><div><h3>Personalised gifts</h3><p>Considered keepsakes and extras</p></div><span>↗</span></div>
-        </a>
+      <div class="lh-hero-visual">
+        <div class="lh-image-frame"><img src="assets/images/home-page-image.jpg" alt="Laveria Studio floral personalised greeting cards and envelopes"></div>
+        <div class="lh-hero-stamp">A THOUGHT<br>IN EVERY<br>DETAIL</div>
+        <svg class="lh-botanical lh-botanical-hero" viewBox="0 0 220 330" fill="none" aria-hidden="true">
+          <path d="M110 318C107 251 123 188 110 116C104 82 87 48 60 15" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M110 228C78 205 51 204 26 216C41 244 73 253 110 228Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M113 190C143 165 170 163 194 174C179 202 148 211 113 190Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M104 145C75 126 59 99 62 74C91 85 108 111 104 145Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M111 113C133 84 139 58 128 34C103 55 98 84 111 113Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M26 216C58 218 84 222 110 228M194 174C163 181 137 186 113 190M62 74C78 99 92 121 104 145M128 34C119 61 114 86 111 113" stroke="currentColor" stroke-width=".8"/>
+          <path d="M60 15C42 9 30 17 29 31C46 35 57 29 60 15ZM60 15C58 1 70 -4 81 4C77 18 68 22 60 15Z" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
       </div>
     </section>
 
-    <section class="featured section" id="featured">
-      <div class="section-heading">
-        <div><p class="eyebrow">A FEW FAVOURITES</p><h2>Made to make them smile</h2></div>
-        <span class="coming-soon">SAMPLE COLLECTION · COMING SOON</span>
+    <section class="lh-intro">
+      <span class="lh-intro-mark">✳</span>
+      <p>For birthdays, big days, little gestures<br>and everything worth remembering.</p>
+      <span class="lh-intro-signature">Thoughtfully made at Laveria</span>
+    </section>
+
+    <section class="lh-collections" id="collections">
+      <div class="lh-section-head"><div><p class="lh-overline">FIND YOUR SOMETHING</p><h2>A collection for<br><em>every occasion.</em></h2></div><p>From a card sent just because<br>to the first details of a wedding day.</p></div>
+      <div class="lh-collection-grid">
+        <a class="lh-collection lh-card-one" href="greeting-cards.html"><div class="lh-collection-image"><img src="assets/images/greeting-cards-collection.webp" alt="Greeting card collection"></div><div class="lh-collection-label"><span>01 / THE EVERYDAY JOYS</span><h3>Greeting cards</h3><b>↗</b></div></a>
+        <a class="lh-collection lh-card-two" href="invitations.html"><div class="lh-collection-image"><img src="assets/images/invitations-collection.webp" alt="Invitations and celebration stationery"></div><div class="lh-collection-label"><span>02 / GATHER TOGETHER</span><h3>Invitations &amp; celebrations</h3><b>↗</b></div></a>
+        <a class="lh-collection lh-card-three" href="wedding.html"><div class="lh-collection-image"><img src="assets/images/wedding-stationery-collection.webp" alt="Wedding stationery collection"></div><div class="lh-collection-label"><span>03 / THE SPECIAL DETAILS</span><h3>Wedding stationery</h3><b>↗</b></div></a>
+        <a class="lh-collection lh-card-four" href="paper-goods.html"><div class="lh-collection-image"><img src="assets/images/shop-banner.webp" alt="Personalised paper goods"></div><div class="lh-collection-label"><span>04 / MADE YOURS</span><h3>Personalised paper goods</h3><b>↗</b></div></a>
       </div>
-      <div class="product-grid">
-        <article class="product-card">
-          <div class="product-art product-art-one"><span class="product-flower">✳</span><span class="product-art-text">happy<br>birthday</span><span class="product-art-name">Emma</span></div>
-          <div class="product-info"><div><h3>Soft floral birthday card</h3><p>Personalised greeting card</p></div><span>£—</span></div>
-        </article>
-        <article class="product-card">
-          <div class="product-art product-art-two"><span class="product-art-small">A DAY TO CELEBRATE</span><span class="product-art-script">cheers!</span><span class="product-glass">◯</span></div>
-          <div class="product-info"><div><h3>A little celebration</h3><p>Birthday greeting card</p></div><span>£—</span></div>
-        </article>
-        <article class="product-card">
-          <div class="product-art product-art-three"><span class="product-art-small">THE DETAILS</span><span class="product-art-script">make it yours</span><span class="product-art-flower">✳</span></div>
-          <div class="product-info"><div><h3>Personalised note set</h3><p>Personalised stationery</p></div><span>£—</span></div>
-        </article>
-        <article class="product-card">
-          <div class="product-art product-art-four"><span class="product-art-small">SAVE THE DATE</span><span class="product-art-script">a special day</span><span class="product-art-date">XX · XX · XX</span></div>
-          <div class="product-info"><div><h3>Classic event invitation</h3><p>Event stationery</p></div><span>£—</span></div>
-        </article>
-      </div>
+      <a class="lh-all-link" href="shop.html">View all collections <span>↗</span></a>
     </section>
 
-    <section class="personalise" id="personalisation">
-      <div class="personalise-art"><div class="paper-layer layer-back"></div><div class="paper-layer layer-front"><span>MADE JUST<br>FOR YOU</span><i>✳</i></div></div>
-      <div class="personalise-copy"><p class="eyebrow">THE PERSONAL TOUCH</p><h2>It's the little details<br>that make it <em>yours.</em></h2><p>Choose the words, colours and finishing touches that make a design feel personal. From a name on a card to the first details of a celebration, we're here to help you make it meaningful.</p><a class="button button-outline" href="#contact">Discover personalisation <span>↗</span></a></div>
+    <section class="lh-botanical-break">
+      <div class="lh-botanical-ornament">❧</div>
+      <p>THE BEAUTY IS IN THE DETAILS</p>
+      <h2>A thoughtful little<br><em>thing goes a long way.</em></h2>
+      <div class="lh-botanical-ornament lh-ornament-right">❧</div>
     </section>
 
-    <section class="about-strip">
-      <p class="eyebrow">A NOTE FROM THE STUDIO</p>
-      <h2>Thoughtful paper goods.<br><em>Personal by nature.</em></h2>
-      <p>Laveria Studio is a small creative studio with a love for considered design, beautiful paper and the moments that bring people together.</p>
+    <section class="lh-personal">
+      <div class="lh-personal-photo"><img src="assets/images/shop-banner.webp" alt="Thoughtfully styled personalised stationery"></div>
+      <div class="lh-personal-copy"><p class="lh-overline">A PERSONAL TOUCH</p><h2>Not just any card.<br><em>A little piece of you.</em></h2><p>Choose the names, words and finishing touches that make your stationery feel like yours. Whether it's one special card or a whole celebration suite, the details are yours to make.</p><a href="personalisation.html" class="lh-text-link">Discover personalisation&nbsp; ↗</a><svg class="lh-botanical lh-personal-botanical" viewBox="0 0 180 240" fill="none" aria-hidden="true"><path d="M25 225C78 165 92 93 150 14M65 164C35 158 18 138 18 116C48 120 66 139 65 164ZM91 111C118 111 141 97 151 74C122 69 99 85 91 111ZM119 58C98 48 91 28 99 9C121 23 129 42 119 58Z" stroke="currentColor" stroke-width="1.3"/></svg></div>
     </section>
 
-    <section class="newsletter section" id="contact">
-      <div><p class="eyebrow">LETTERS FROM LAVERIA</p><h2>A little note<br><em>now and then.</em></h2><p>Be the first to hear about new designs, seasonal collections and studio updates.</p></div>
-      <form class="newsletter-form">
-        <label for="email">Your email address</label>
-        <div class="email-row"><input id="email" type="email" placeholder="you@example.com" required><button type="submit" aria-label="Join the newsletter">Join ↗</button></div>
-        <small>This is a design preview. Newsletter sign-up is not connected yet.</small>
-        <p class="form-message" aria-live="polite"></p>
-      </form>
+    <section class="lh-about">
+      <p class="lh-overline">A NOTE FROM THE STUDIO</p>
+      <h2>Beautiful paper.<br><em>Meaningful moments.</em></h2>
+      <p>Laveria Studio is a small creative studio with a love for thoughtful design, beautiful paper and the little details that make people feel special.</p>
+      <a href="about.html">A little more about us&nbsp; ↗</a>
+      <span class="lh-about-flower">✳</span>
     </section>
+
+    <section class="lh-bottom-cta"><div><p class="lh-overline">HAVE SOMETHING IN MIND?</p><h2>Let's make it<br><em>personal.</em></h2></div><a href="contact.html" class="lh-link-button">Get in touch <span>↗</span></a></section>
   </main>
 
-  <footer class="site-footer">
-    <a class="footer-brand" href="index.html">LAVERIA<span>PERSONALISED PRINT &amp; DESIGN</span></a>
-    <p>Thoughtfully made. Beautifully personal.</p>
-    <div class="footer-links"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="personalisation.html">Personalisation</a><a href="contact.html">Contact</a><a href="index.html#top">Back to top ↑</a></div>
-    <small>© <span id="year"></span> Laveria Studio. Website preview.</small>
-  </footer>
+  <footer class="lh-footer"><a href="#top" class="lh-footer-logo">LAVERIA <span>STUDIO</span></a><p>Thoughtfully made. Beautifully personal.</p><div class="lh-footer-links"><a href="shop.html">Shop</a><a href="about.html">Our story</a><a href="personalisation.html">Personalisation</a><a href="contact.html">Contact</a></div><small>© <span id="year"></span> Laveria Studio</small></footer>
   <script src="script.js"></script>
 </body>
 </html>
