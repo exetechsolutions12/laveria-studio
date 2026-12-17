@@ -10510,3 +10510,12 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .home-shop-collections{background:#302632;color:#fff}
 .home-shop-collections .home-shop-heading h2{color:#fff}
 .home-shop-collections .collection-feature h3{color:#fff}
+
+
+/* Purple navigation strip with blush text */
+.site-header .main-nav{background:#302632;color:#ead9dc;padding:18px 24px}
+.site-header .main-nav>a,
+.site-header .main-nav .nav-dropdown-toggle{color:#ead9dc}
+.site-header .main-nav .dropdown-chevron{color:#ead9dc}
+.site-header .main-nav>a:hover,
+.site-header .main-nav .nav-dropdown-toggle:hover{color:#fffdfa}
