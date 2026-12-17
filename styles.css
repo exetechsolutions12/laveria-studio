@@ -5224,3 +5224,5 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .new-collections .new-collection-grid,.home-shop-collections .collection-feature-grid{grid-template-columns:1fr}
 .new-collections .new-collection,.home-shop-collections .collection-feature{height:300px;min-height:300px}
 }
+
+.new-section-head h2,.home-shop-heading h2{font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-.06em}
