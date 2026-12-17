@@ -98,3 +98,8 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .new-hero-copy>.eyebrow{letter-spacing:.13em}
 @media(max-width:900px){.site-header{height:125px}.brand-logo{width:380px;height:120px;transform:scale(1.2)}}
 @media(max-width:640px){.site-header{height:100px}.brand-logo{width:290px;height:96px;transform:scale(1.15)}}
+
+/* Nudge the brand mark left slightly */
+.site-header{padding-left:4.2%}
+@media(max-width:900px){.site-header{padding-left:3.4%}}
+@media(max-width:640px){.site-header{padding-left:3%}}
