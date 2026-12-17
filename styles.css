@@ -5226,3 +5226,13 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 }
 
 .new-section-head h2,.home-shop-heading h2{font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-.06em}
+
+/* Ensure both homepage section titles render at exactly the same size */
+.new-collections .new-section-head h2,
+.home-shop-collections .home-shop-heading h2{
+  font-family:var(--sans)!important;
+  font-size:clamp(42px,5vw,60px)!important;
+  font-weight:800!important;
+  line-height:1!important;
+  letter-spacing:-.06em!important;
+}
