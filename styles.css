@@ -271,3 +271,16 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .header-main .brand-logo{width:470px;height:142px;transform:translateX(-14px) scale(1.52);transform-origin:left center}
 @media(max-width:900px){.header-main{grid-template-columns:300px minmax(180px,1fr) auto}.header-main .brand-logo{width:330px;height:118px;transform:translateX(-10px) scale(1.35)}}
 @media(max-width:640px){.header-main{grid-template-columns:1fr auto auto}.header-main .brand-logo{width:250px;height:92px;transform:translateX(-8px) scale(1.22)}}
+
+/* Wide multi-column collection dropdown keeps all greeting categories visible */
+@media(min-width:901px){
+.nav-dropdown-menu{width:920px;min-width:920px;max-height:none;overflow:visible;display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 18px;padding:24px;left:50%;transform:translateX(-50%)}
+.nav-dropdown.open .nav-dropdown-menu{display:grid}
+.nav-dropdown-menu a{padding:10px 12px}
+.nav-dropdown-menu a.nav-category{grid-column:1/-1;padding:12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+}
+@media(min-width:641px) and (max-width:900px){
+.nav-dropdown-menu{width:min(760px,94vw);min-width:0;max-height:none;overflow:visible;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px;padding:18px;left:auto;right:-120px}
+.nav-dropdown.open .nav-dropdown-menu{display:grid}
+.nav-dropdown-menu a.nav-category{grid-column:1/-1}
+}
