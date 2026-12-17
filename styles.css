@@ -791,3 +791,10 @@ body{background:var(--paper);color:var(--ink);font-size:15px}
 .new-footer-call .button{margin-top:25px}
 @media(max-width:760px){.site-header{height:94px}.brand-logo{width:220px;height:88px}.new-hero{grid-template-columns:1fr}.new-hero-image{min-height:390px}.new-hero-copy{padding:55px 8%}.new-hero-copy h1{font-size:64px}.hero-index{margin-top:35px}.new-collections{padding:65px 6%}.new-section-head{align-items:start;gap:20px;flex-direction:column}.new-collection-grid{grid-template-columns:1fr 1fr}.new-collection{height:340px}.new-collection:last-child{grid-column:span 2}.new-personal{padding:65px 8%;grid-template-columns:1fr;gap:48px}.personal-note{max-width:380px;width:85%;margin:auto}.new-collection h3{font-size:29px}}
 @media(max-width:480px){.new-collection-grid{grid-template-columns:1fr}.new-collection,.new-collection:last-child{height:390px;grid-column:auto}.new-hero-image{min-height:320px}.new-hero-copy h1{font-size:58px}.brand-logo{width:195px}}
+
+
+/* Brand mark scale across the full store */
+.site-header{height:142px}
+.brand-logo{width:340px;height:134px;max-width:none}
+@media(max-width:900px){.site-header{height:120px}.brand-logo{width:300px;height:112px}}
+@media(max-width:640px){.site-header{height:96px}.brand-logo{width:245px;height:90px}}
