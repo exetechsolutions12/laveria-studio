@@ -310,3 +310,5 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 
 .nav-dropdown-toggle{display:inline-flex!important;align-items:center;gap:7px;line-height:1.2!important}
 .nav-dropdown-toggle .dropdown-chevron{display:inline-block;line-height:1!important;vertical-align:middle;transform:translateY(-1px);font-size:.85em}
+
+.site-header .main-nav> a{font-size:14px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.055em!important}
