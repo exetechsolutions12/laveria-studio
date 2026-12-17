@@ -307,3 +307,6 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .mega-group h3{font:700 16px var(--sans)!important}
 @media(max-width:900px){.site-header .main-nav>.nav-dropdown>.nav-dropdown-toggle{font-size:12px!important}.nav-dropdown-menu a{font-size:14px!important}}
 @media(max-width:640px){.site-header .main-nav>.nav-dropdown>.nav-dropdown-toggle{font-size:14px!important}.site-header .main-nav>a{font-size:14px!important}}
+
+.nav-dropdown-toggle{display:inline-flex!important;align-items:center;gap:7px;line-height:1.2!important}
+.nav-dropdown-toggle .dropdown-chevron{display:inline-block;line-height:1!important;vertical-align:middle;transform:translateY(-1px);font-size:.85em}
