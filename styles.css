@@ -10492,3 +10492,15 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .new-collections .new-collection,
 .home-shop-collections .collection-feature{height:220px;min-height:220px}
 }
+
+/* Keep open mega menus as overlays instead of page content */
+.site-header .main-nav{position:relative;z-index:40}
+.site-header .main-nav .nav-dropdown{position:relative}
+.site-header .main-nav .nav-dropdown-menu{position:absolute!important;top:calc(100% + 8px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(980px,94vw)!important;min-width:0!important;max-height:72vh!important;overflow:auto!important;background:#fffdfa!important;padding:22px!important;box-shadow:0 14px 36px #30263226!important;z-index:100!important}
+.site-header .main-nav .nav-dropdown:not(.open) .nav-dropdown-menu{display:none!important}
+.site-header .main-nav .nav-dropdown.open .nav-dropdown-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:8px 16px}
+.site-header .main-nav .nav-dropdown-menu .nav-category{grid-column:1/-1}
+.site-header .main-nav .nav-dropdown-menu .mega-group{display:flex;flex-direction:column;align-items:stretch}
+.site-header .main-nav .nav-dropdown-menu .mega-group h3{font:700 14px var(--sans);margin:5px 10px 8px}
+.site-header .main-nav .nav-dropdown-menu a{display:block;color:var(--ink);font:500 13px var(--sans);text-decoration:none;padding:8px 10px}
+@media(max-width:640px){.site-header .main-nav.open{position:absolute;top:100%;left:0;right:0}.site-header .main-nav .nav-dropdown.open .nav-dropdown-menu{position:static!important;transform:none!important;width:100%!important;max-height:45vh!important;display:flex!important;box-shadow:none!important;padding:8px!important}}
