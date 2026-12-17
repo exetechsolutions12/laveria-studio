@@ -10539,3 +10539,7 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
   .site-header .main-nav{padding:18px 24px 39px!important;margin-bottom:-21px!important}
   .site-header .main-nav::before{bottom:0}
 }
+
+
+/* Fine tune the link row to the visual centre of the strip */
+@media(min-width:641px){.site-header .main-nav>*{position:relative;top:10px}}
