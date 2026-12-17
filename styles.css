@@ -10524,3 +10524,11 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 /* Extend the navigation background to both viewport edges */
 .site-header .main-nav{position:relative;isolation:isolate}
 .site-header .main-nav::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:#302632}
+
+
+/* Keep the menu panel fully on screen and close the header gap */
+@media(min-width:641px){
+  .site-header .main-nav .nav-dropdown-menu{left:0!important;right:auto!important;transform:none!important}
+  .site-header .main-nav{margin-bottom:-21px!important}
+  .site-header .main-nav::before{bottom:-21px}
+}
