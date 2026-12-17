@@ -5216,3 +5216,11 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .business-art small{font:700 8px var(--sans);letter-spacing:.2em}
 .business-art b{position:absolute;bottom:10px;right:14px;font-size:20px;color:#78866e}
 @media(max-width:640px){.home-shop-collections .collection-feature-grid{grid-template-columns:1fr}.collection-feature{height:300px}}
+
+/* Identical home feature card dimensions and grid columns */
+.new-collections .new-collection-grid,.home-shop-collections .collection-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.new-collections .new-collection,.home-shop-collections .collection-feature{height:340px;min-height:340px;width:100%}
+@media(max-width:640px){
+.new-collections .new-collection-grid,.home-shop-collections .collection-feature-grid{grid-template-columns:1fr}
+.new-collections .new-collection,.home-shop-collections .collection-feature{height:300px;min-height:300px}
+}
