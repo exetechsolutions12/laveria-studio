@@ -10519,3 +10519,8 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .site-header .main-nav .dropdown-chevron{color:#ead9dc}
 .site-header .main-nav>a:hover,
 .site-header .main-nav .nav-dropdown-toggle:hover{color:#fffdfa}
+
+
+/* Extend the navigation background to both viewport edges */
+.site-header .main-nav{position:relative;isolation:isolate}
+.site-header .main-nav::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:#302632}
