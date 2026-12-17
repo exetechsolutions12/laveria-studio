@@ -41,23 +41,34 @@ if (contactForm) {
 }
 
 
-const shopDropdown = document.querySelector(".nav-dropdown");
-const shopDropdownToggle = document.querySelector(".nav-dropdown-toggle");
-if (shopDropdown && shopDropdownToggle) {
-  shopDropdownToggle.addEventListener("click", () => {
-    const isOpen = shopDropdown.classList.toggle("open");
-    shopDropdownToggle.setAttribute("aria-expanded", String(isOpen));
+const shopDropdowns = document.querySelectorAll(".nav-dropdown");
+shopDropdowns.forEach((dropdown) => {
+  const toggle = dropdown.querySelector(".nav-dropdown-toggle");
+  if (!toggle) return;
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const willOpen = !dropdown.classList.contains("open");
+    shopDropdowns.forEach((item) => {
+      item.classList.remove("open");
+      item.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+    });
+    dropdown.classList.toggle("open", willOpen);
+    toggle.setAttribute("aria-expanded", String(willOpen));
   });
-  document.addEventListener("click", (event) => {
-    if (!shopDropdown.contains(event.target)) {
-      shopDropdown.classList.remove("open");
-      shopDropdownToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      shopDropdown.classList.remove("open");
-      shopDropdownToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-}
+});
+document.addEventListener("click", (event) => {
+  if (![...shopDropdowns].some((dropdown) => dropdown.contains(event.target))) {
+    shopDropdowns.forEach((dropdown) => {
+      dropdown.classList.remove("open");
+      dropdown.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+    });
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    shopDropdowns.forEach((dropdown) => {
+      dropdown.classList.remove("open");
+      dropdown.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+    });
+  }
+});
