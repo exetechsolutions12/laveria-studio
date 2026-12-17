@@ -641,3 +641,51 @@
 .text-link{border-color:#09251c}
 .site-footer{background:#09251c}
 @media(max-width:640px){.hero{background:#e6e9dd}}
+
+
+/* Laveria Studio — refreshed editorial storefront */
+:root{--forest:#17392f;--espresso:#3d342e;--peach:#ead1b8;--ivory:#f6f1e9;--paper:#fcfaf6;--sage:#aab7a2;--muted:#746b62;--line:#e5ddd2;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+body{background:var(--paper);color:#282c25;font-size:15px}
+.announcement{background:#17392f;min-height:36px;font-size:10px;letter-spacing:.16em}
+.site-header{height:100px;padding:0 6%;background:#fcfaf6}
+.brand-logo{width:220px;height:90px;object-fit:contain;transform:none}
+.main-nav{gap:27px;margin-right:28px}
+.main-nav a,.nav-dropdown-toggle{font:500 11px var(--sans);letter-spacing:.12em;color:#28392f}
+.nav-dropdown-toggle{border:0;background:none;cursor:pointer;text-transform:uppercase;padding:12px 0}
+.nav-dropdown{position:relative}
+.nav-dropdown-menu{display:none;position:absolute;top:100%;left:-18px;min-width:230px;padding:12px;background:#fcfaf6;box-shadow:0 12px 35px #1d2b201c;z-index:8}
+.nav-dropdown.open .nav-dropdown-menu{display:grid}
+.nav-dropdown-menu a{padding:12px 10px;font-size:12px;text-transform:none;letter-spacing:0}
+.bag-link{border:0;border-bottom:1px solid #17392f;padding:9px 0;font-size:11px}
+.menu-toggle{cursor:pointer}
+.hero{background:#f0e9de;min-height:590px}
+.hero h1{font-size:clamp(48px,6vw,78px);line-height:1.04;max-width:520px}
+.hero-intro{font-size:14px;color:#625e55;line-height:1.85}
+.button{padding:16px 22px;letter-spacing:.1em}
+.button-dark{background:#17392f}
+.hero-photo img{object-position:center 55%}
+.intro-strip{background:#fcfaf6;min-height:86px}
+.section{padding:100px 8%}
+.section h2,.personalise h2,.about-strip h2,.newsletter h2{font-size:clamp(35px,4vw,52px)}
+.collection-grid,.product-grid{gap:22px}
+.collection-visual{height:300px}
+.collection-card{transition:transform .3s}
+.collection-card:hover{transform:translateY(-5px)}
+.collection-meta{padding:18px 2px}
+.collection-meta h3,.product-info h3{font-size:13px}
+.featured{background:#f3eee6}
+.product-art{height:310px}
+.personalise{padding-top:90px;padding-bottom:90px}
+.about-strip{padding:95px 20px;background:#17392f}
+.newsletter{background:#eee6d9}
+.site-footer{background:#102a23;padding:56px 8% 28px}
+.content-page-hero{padding:110px 8%;background:#f0e9de}
+.content-page-hero h1{font-size:clamp(48px,6vw,74px)}
+.content-page-hero p:last-child{font-size:15px}
+.shop-intro{padding-top:80px}
+.shop-page-grid{padding-bottom:100px}
+.shop-coming-soon{padding:80px 8%;background:#f3eee6}
+.contact-content,.personalisation-intro{padding-top:95px;padding-bottom:95px}
+.contact-form input,.contact-form select,.contact-form textarea{background:#fcfaf6;padding:15px;border-color:#ddd3c6}
+@media(max-width:900px){.site-header{padding:0 4%}.main-nav{gap:16px;margin-right:12px}.main-nav a,.nav-dropdown-toggle{font-size:10px}.section{padding:76px 6%}.collection-visual{height:245px}}
+@media(max-width:640px){.site-header{height:78px}.brand-logo{width:170px;height:70px}.main-nav{margin:0;top:77px;padding:22px 7%;gap:18px}.main-nav a{font-size:13px}.nav-dropdown-menu{position:static;box-shadow:none;padding-left:15px}.hero{padding:48px 7% 30px}.hero h1{font-size:48px}.section{padding:62px 6%}.collection-visual{height:205px}.product-art{height:225px}.content-page-hero{padding:70px 7%}.content-page-hero h1{font-size:46px}.contact-content,.personalisation-intro{padding:58px 7%}.announcement{font-size:8px}}
