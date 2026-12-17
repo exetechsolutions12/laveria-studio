@@ -47,11 +47,6 @@ shopDropdowns.forEach((dropdown) => {
   if (!toggle) return;
   toggle.addEventListener("click", (event) => {
     event.stopPropagation();
-    if (!event.target.closest(".dropdown-chevron")) {
-      const target = dropdown.querySelector(".nav-dropdown-menu .nav-category");
-      if (target) window.location.href = target.href;
-      return;
-    }
     const willOpen = !dropdown.classList.contains("open");
     shopDropdowns.forEach((item) => {
       item.classList.remove("open");
