@@ -10532,3 +10532,10 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
   .site-header .main-nav{margin-bottom:-21px!important}
   .site-header .main-nav::before{bottom:-21px}
 }
+
+
+/* Vertically centre navigation links within the full purple strip */
+@media(min-width:641px){
+  .site-header .main-nav{padding:18px 24px 39px!important;margin-bottom:-21px!important}
+  .site-header .main-nav::before{bottom:0}
+}
