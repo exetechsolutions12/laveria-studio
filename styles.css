@@ -689,3 +689,58 @@ body{background:var(--paper);color:#282c25;font-size:15px}
 .contact-form input,.contact-form select,.contact-form textarea{background:#fcfaf6;padding:15px;border-color:#ddd3c6}
 @media(max-width:900px){.site-header{padding:0 4%}.main-nav{gap:16px;margin-right:12px}.main-nav a,.nav-dropdown-toggle{font-size:10px}.section{padding:76px 6%}.collection-visual{height:245px}}
 @media(max-width:640px){.site-header{height:78px}.brand-logo{width:170px;height:70px}.main-nav{margin:0;top:77px;padding:22px 7%;gap:18px}.main-nav a{font-size:13px}.nav-dropdown-menu{position:static;box-shadow:none;padding-left:15px}.hero{padding:48px 7% 30px}.hero h1{font-size:48px}.section{padding:62px 6%}.collection-visual{height:205px}.product-art{height:225px}.content-page-hero{padding:70px 7%}.content-page-hero h1{font-size:46px}.contact-content,.personalisation-intro{padding:58px 7%}.announcement{font-size:8px}}
+
+
+/* Complete Laveria editorial redesign */
+:root{--forest:#183c32;--espresso:#392f29;--cream:#f4efe7;--paper:#fbf9f5;--sand:#e7d8c5;--sage:#9eaa98;--ink:#252923;--muted:#716c63;--line:#ded6ca;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+body{background:var(--paper);color:var(--ink);font-size:15px}
+.announcement{background:var(--forest);color:#f8f1e8;letter-spacing:.16em;font-size:9px;min-height:34px}
+.site-header{height:90px;padding:0 6%;background:var(--paper);border:0;border-bottom:1px solid var(--line)}
+.brand-logo{width:190px;height:80px;object-fit:contain;transform:none}
+.main-nav{gap:26px;margin-left:auto;margin-right:30px}
+.main-nav a,.nav-dropdown-toggle{font:500 10px var(--sans);letter-spacing:.13em;color:var(--forest)}
+.nav-dropdown-toggle{border:0;background:none;cursor:pointer;text-transform:uppercase}
+.nav-dropdown{position:relative}
+.nav-dropdown-menu{display:none;position:absolute;top:100%;left:-18px;min-width:230px;padding:12px;background:var(--paper);box-shadow:0 15px 36px #18271e1d;z-index:9}
+.nav-dropdown.open .nav-dropdown-menu{display:grid}
+.nav-dropdown-menu a{padding:12px;font-size:12px;letter-spacing:0;text-transform:none}
+.bag-link{border:0;border-bottom:1px solid var(--forest);font-size:11px;padding:8px 0}
+.hero{background:#eee6da;min-height:600px}
+.hero h1{font-size:clamp(52px,6vw,82px);line-height:1.01;max-width:520px}
+.hero-intro{font-size:14px;line-height:1.9;color:#635e55}
+.button{padding:16px 23px;letter-spacing:.1em}
+.button-dark{background:var(--forest)}
+.hero-photo img{object-position:center 55%}
+.intro-strip{background:var(--paper);min-height:80px}
+.section{padding:100px 8%}
+.section h2,.personalise h2,.about-strip h2,.newsletter h2{font-size:clamp(36px,4vw,54px)}
+.section-heading{margin-bottom:38px}
+.collection-grid,.product-grid{gap:23px}
+.collection-visual{height:300px}
+.collection-card{color:var(--ink);transition:transform .25s}
+.collection-card:hover{transform:translateY(-4px)}
+.collection-meta{padding:18px 2px}
+.collection-meta h3,.product-info h3{font-size:13px}
+.collection-photo img{width:100%;height:100%;object-fit:cover}
+.featured{background:#f0ebe3}
+.product-art{height:310px}
+.personalise{padding-top:90px;padding-bottom:90px;background:#fbf9f5}
+.about-strip{background:var(--forest);padding:95px 20px}
+.newsletter{background:#eee6da}
+.site-footer{background:#102a23;padding:55px 8% 28px}
+.content-page-hero{background:#eee6da;padding:105px 8%}
+.content-page-hero h1{font-size:clamp(48px,6vw,76px)}
+.content-page-hero p:last-child{font-size:15px;line-height:1.9}
+.shop-banner{width:100%;max-width:none;height:clamp(360px,47vw,630px);margin:0;overflow:hidden}
+.shop-banner>img{border-radius:0}
+.shop-page-grid{padding:60px 8% 95px}
+.shop-page-grid .collection-visual{height:320px}
+.shop-coming-soon{background:#f0ebe3;padding:72px 8%}
+.about-content{padding-top:95px;padding-bottom:95px}
+.about-note{min-height:300px;display:grid;place-items:center;background:var(--forest);color:white}
+.about-note span{color:#f4e8d7;font-size:30px}
+.contact-content,.personalisation-intro{padding-top:90px;padding-bottom:90px}
+.personalisation-options{background:#f0ebe3}
+.contact-form input,.contact-form select,.contact-form textarea{background:var(--paper);border-color:var(--line);padding:15px}
+@media(max-width:900px){.site-header{padding:0 4%}.main-nav{gap:15px;margin-right:12px}.main-nav a,.nav-dropdown-toggle{font-size:9px}.section{padding:75px 6%}.collection-visual{height:250px}}
+@media(max-width:640px){.site-header{height:76px}.brand-logo{width:155px;height:66px}.main-nav{margin:0;top:76px;padding:22px 7%;gap:18px}.main-nav a{font-size:13px}.nav-dropdown-menu{position:static;box-shadow:none;padding-left:15px}.hero{padding:48px 7% 30px}.hero h1{font-size:48px}.section{padding:60px 6%}.collection-visual{height:205px}.product-art{height:225px}.content-page-hero{padding:70px 7%}.content-page-hero h1{font-size:45px}.shop-banner{height:auto;aspect-ratio:1.25}.shop-page-grid{padding:34px 6% 60px}.shop-page-grid .collection-visual{height:205px}.contact-content,.personalisation-intro{padding:58px 7%}.announcement{font-size:8px}}
