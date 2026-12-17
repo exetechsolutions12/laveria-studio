@@ -2596,3 +2596,6 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .home-shop-collections .new-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-shop-collections .new-collection{height:340px}
 @media(max-width:640px){.home-shop-collections{padding:48px 6%}.home-shop-collections .new-collection-grid{grid-template-columns:1fr 1fr}.home-shop-collections .new-collection{height:280px}.home-shop-collections .new-collection:last-child{grid-column:span 2}}
+
+.new-collections .new-collection{height:340px}
+@media(max-width:640px){.new-collections .new-collection{height:280px}}
