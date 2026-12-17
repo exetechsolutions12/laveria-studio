@@ -298,3 +298,12 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .mega-group h3{font:700 14px var(--sans);margin:4px 0 10px}
 .mega-group>a{padding:7px 0;font-size:12px}
 }
+
+/* Stronger collection labels; clearer category links */
+.site-header .main-nav>.nav-dropdown>.nav-dropdown-toggle{font:700 14px var(--sans)!important;text-transform:uppercase!important;letter-spacing:.055em!important}
+.site-header .main-nav> a{font-size:13px!important;text-transform:uppercase!important;letter-spacing:.055em!important}
+.nav-dropdown-menu a{font:500 15px var(--sans)!important;line-height:1.4}
+.nav-dropdown-menu a.nav-category{font-weight:700!important}
+.mega-group h3{font:700 16px var(--sans)!important}
+@media(max-width:900px){.site-header .main-nav>.nav-dropdown>.nav-dropdown-toggle{font-size:12px!important}.nav-dropdown-menu a{font-size:14px!important}}
+@media(max-width:640px){.site-header .main-nav>.nav-dropdown>.nav-dropdown-toggle{font-size:14px!important}.site-header .main-nav>a{font-size:14px!important}}
