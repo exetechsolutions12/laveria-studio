@@ -284,3 +284,9 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .nav-dropdown.open .nav-dropdown-menu{display:grid}
 .nav-dropdown-menu a.nav-category{grid-column:1/-1}
 }
+
+/* Keep the logo link hit area close to the visible mark */
+.header-main .brand{position:relative;width:320px;height:120px;flex:none;overflow:visible}
+.header-main .brand-logo{pointer-events:none;max-width:none}
+@media(max-width:900px){.header-main .brand{width:270px;height:100px}}
+@media(max-width:640px){.header-main .brand{width:220px;height:82px}}
