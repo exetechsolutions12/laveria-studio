@@ -10504,3 +10504,9 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .site-header .main-nav .nav-dropdown-menu .mega-group h3{font:700 14px var(--sans);margin:5px 10px 8px}
 .site-header .main-nav .nav-dropdown-menu a{display:block;color:var(--ink);font:500 13px var(--sans);text-decoration:none;padding:8px 10px}
 @media(max-width:640px){.site-header .main-nav.open{position:absolute;top:100%;left:0;right:0}.site-header .main-nav .nav-dropdown.open .nav-dropdown-menu{position:static!important;transform:none!important;width:100%!important;max-height:45vh!important;display:flex!important;box-shadow:none!important;padding:8px!important}}
+
+
+/* Dark purple backdrop for the homepage collections area */
+.home-shop-collections{background:#302632;color:#fff}
+.home-shop-collections .home-shop-heading h2{color:#fff}
+.home-shop-collections .collection-feature h3{color:#fff}
