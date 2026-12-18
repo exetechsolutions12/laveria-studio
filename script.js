@@ -86,11 +86,12 @@ function saveCart(cart) {
   document.querySelectorAll(".bag-link span").forEach((el) => { el.textContent = String(count); });
 }
 document.querySelectorAll(".bag-link").forEach((link) => { link.href = "cart.html"; });
+function getBirthdayCardImage(productId) { return productId === "birthday-cake-cocktail" ? "assets/images/birthday-cake-cocktail-envelope.jpg" : "assets/images/birthday-books-envelope.jpg"; }
 function addBirthdayCard(quantity, personalisation, productId="birthday-books-card", productName="Personalised Birthday Card", insideMessage="") {
   const cart = readCart();
   const existing = cart.find((item) => item.id === productId && item.personalisation === personalisation && (item.insideMessage || "") === insideMessage);
-  if (existing) existing.quantity += quantity;
-  else cart.push({id:productId,name:productName,quantity,personalisation,insideMessage});
+  if (existing) { existing.quantity += quantity; existing.image = getBirthdayCardImage(productId); }
+  else cart.push({id:productId,name:productName,image:getBirthdayCardImage(productId),quantity,personalisation,insideMessage});
   saveCart(cart);
 }
 document.querySelectorAll("[data-add-product], [data-add-birthday-card]").forEach((button) => {
@@ -126,7 +127,11 @@ const cartContents=document.querySelector("#cart-contents");
 if(cartContents){
   const cart=readCart();
   if(cart.length){
-    cartContents.innerHTML=cart.map((item,index)=>'<article class="cart-line"><h2>'+item.name+'</h2><p>Quantity: '+item.quantity+'</p>'+(item.personalisation?'<p>Front name: '+escapeCartText(item.personalisation)+'</p>':'')+(item.insideMessage?'<p>Inside message: '+escapeCartText(item.insideMessage).replace(/\n/g,"<br>")+'</p>':'')+'<button class="cart-remove" type="button" data-remove-item="'+index+'">Remove</button></article>').join("");
+    cartContents.innerHTML=cart.map((item,index)=>{
+      const image=escapeCartText(item.image||getBirthdayCardImage(item.id));
+      const name=escapeCartText(item.name);
+      return '<article class="cart-line"><img class="cart-line-image" src="'+image+'" alt="'+name+'"><div class="cart-line-details"><h2>'+name+'</h2><p>Quantity: '+Number(item.quantity||1)+'</p>'+(item.personalisation?'<p>Receiver / front name: '+escapeCartText(item.personalisation)+'</p>':'<p>Receiver / front name: Not provided</p>')+(item.insideMessage?'<p>Inside message: '+escapeCartText(item.insideMessage).replace(/\n/g,"<br>")+'</p>':'<p>Inside message: None</p>')+'<button class="cart-remove" type="button" data-remove-item="'+index+'">Remove</button></div></article>';
+    }).join("");
     cartContents.querySelectorAll("[data-remove-item]").forEach((button)=>button.addEventListener("click",()=>{
       const next=readCart();next.splice(Number(button.dataset.removeItem),1);saveCart(next);location.reload();
     }));
