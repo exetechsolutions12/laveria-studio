@@ -10628,3 +10628,7 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .cart-line h2{font:600 21px var(--sans)}
 .cart-remove{border:0;background:none;color:#765d68;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 .cart-note{font-size:14px;color:#796e74;margin-top:24px}
+
+.birthday-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),390px));gap:24px;align-items:start}
+.birthday-product-card{width:auto}
+@media(max-width:640px){.birthday-products{grid-template-columns:1fr}}

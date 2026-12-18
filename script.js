@@ -86,22 +86,21 @@ function saveCart(cart) {
   document.querySelectorAll(".bag-link span").forEach((el) => { el.textContent = String(count); });
 }
 document.querySelectorAll(".bag-link").forEach((link) => { link.href = "cart.html"; });
-function addBirthdayCard(quantity, personalisation) {
+function addBirthdayCard(quantity, personalisation, productId="birthday-books-card", productName="Personalised Birthday Card") {
   const cart = readCart();
-  const existing = cart.find((item) => item.id === "birthday-books-card" && item.personalisation === personalisation);
+  const existing = cart.find((item) => item.id === productId && item.personalisation === personalisation);
   if (existing) existing.quantity += quantity;
-  else cart.push({id:"birthday-books-card",name:"Personalised Birthday Card",quantity,personalisation});
+  else cart.push({id:productId,name:productName,quantity,personalisation});
   saveCart(cart);
 }
-document.querySelectorAll("[data-add-birthday-card]").forEach((button) => {
+document.querySelectorAll("[data-add-product], [data-add-birthday-card]").forEach((button) => {
   button.addEventListener("click", () => {
-    addBirthdayCard(1, "");
+    addBirthdayCard(1, "", button.dataset.productId || "birthday-books-card", button.dataset.productName || "Personalised Birthday Card");
     const feedback=button.parentElement.querySelector(".cart-feedback");
     if(feedback) feedback.textContent="Added to your bag.";
   });
 });
-const cartForm=document.querySelector("#birthday-cart-form");
-if(cartForm){
+document.querySelectorAll(".product-cart-form").forEach((cartForm)=>{
   const quantityInput=cartForm.querySelector('[name="quantity"]');
   cartForm.querySelectorAll("[data-quantity-change]").forEach((button)=>{
     button.addEventListener("click",()=>{
@@ -114,10 +113,11 @@ if(cartForm){
     const quantity=Math.min(99,Math.max(1,Number(quantityInput.value||1)));
     const name=cartForm.querySelector('[name="personalisation"]').value.trim();
     if(!name){cartForm.querySelector('[name="personalisation"]').focus();return;}
-    addBirthdayCard(quantity,name);
+    addBirthdayCard(quantity,name,cartForm.dataset.productId||"birthday-books-card",cartForm.dataset.productName||"Personalised Birthday Card");
     cartForm.querySelector(".cart-feedback").textContent=quantity===1?"Added to your bag.":quantity+" added to your bag.";
   });
-}
+});
+saveCart(readCart());
 const cartContents=document.querySelector("#cart-contents");
 if(cartContents){
   const cart=readCart();
