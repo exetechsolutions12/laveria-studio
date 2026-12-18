@@ -23,6 +23,8 @@
 <div class="quantity-control"><button type="button" data-quantity-change="-1" aria-label="Decrease quantity">−</button><input id="card-quantity" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-quantity-change="1" aria-label="Increase quantity">+</button></div>
 <label for="card-personalisation">Name to personalise on the front</label>
 <input id="card-personalisation" name="personalisation" type="text" maxlength="50" required placeholder="Enter the name">
+<label for="card-inside-message">Message to print inside (optional)</label>
+<textarea id="card-inside-message" name="insideMessage" rows="6" placeholder="Write your message here"></textarea>
 <button class="button button-dark product-add-button" type="submit">Add to cart</button>
 <p class="cart-feedback product-cart-feedback" aria-live="polite"></p>
 </form>
