@@ -5,6 +5,14 @@
 <main>
 <section class="content-page-hero category-page-hero"><h1 id="category-title">Collection</h1></section>
 
+<section class="birthday-products" id="birthday-products" hidden aria-label="Birthday cards">
+<a class="birthday-product-card" href="birthday-card.html">
+<img src="assets/images/birthday-books-front.jpg" alt="Personalised birthday card with flowers, books, coffee and a candle">
+<h2>Personalised Birthday Card</h2>
+<span class="product-card-arrow" aria-hidden="true">↗</span>
+</a>
+</section>
+
 <section class="personalisation-cta"><p class="eyebrow">MADE TO FEEL LIKE YOURS</p><h2>Have a special idea?</h2><a class="button button-dark" href="contact.html">Get in touch <span>↗</span></a></section>
 </main>
 <footer class="site-footer"><a class="footer-brand" href="index.html">LAVERIA<span>PERSONALISED PRINT &amp; DESIGN</span></a><p>Thoughtfully made. Beautifully personal.</p><div class="footer-links"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="personalisation.html">Personalisation</a><a href="contact.html">Contact</a><a href="index.html#top">Back to top ↑</a></div><small>© <span id="year"></span> Laveria Studio. Website preview.</small></footer><script src="script.js"></script>
@@ -14,5 +22,6 @@ const selectedCategory=new URLSearchParams(location.search).get("category");
 const category=categoryCatalog[selectedCategory]||categoryCatalog["gc-birthday"];
 document.title=category.title+" | Laveria Studio";
 document.querySelector("#category-title").textContent=category.title;
+if(selectedCategory==="gc-birthday") document.querySelector("#birthday-products").hidden=false;
 </script>
 </body></html>
