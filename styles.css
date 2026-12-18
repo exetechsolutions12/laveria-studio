@@ -10648,3 +10648,15 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .product-cart-form textarea{display:block;width:100%;height:150px;min-height:150px;max-height:150px;resize:none;overflow-y:auto;padding:14px 16px;border:1px solid #d7c8ca;background:#fffdfa;color:#302632;font:15px/1.6 var(--sans)}
 .product-cart-form textarea::placeholder{font:15px/1.6 var(--sans);color:#81777b;opacity:1}
 .product-cart-form textarea:focus{outline:2px solid #a77887;outline-offset:2px}
+
+
+/* Birthday collection filters */
+.birthday-toolbar{max-width:1440px;margin:0 auto;padding:26px 5vw 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:var(--ink,#302632)}
+.birthday-filters,.birthday-sort-count{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.birthday-toolbar label,.price-filter legend{display:grid;gap:7px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.birthday-toolbar select,.birthday-toolbar input{min-height:42px;border:1px solid #d9cbc7;background:#fffdfa;padding:9px 12px;color:inherit;font:500 14px var(--sans,Arial);border-radius:0}
+.birthday-toolbar select{min-width:145px}.birthday-toolbar input{width:74px}
+.price-filter{margin:0;padding:0;border:0;display:flex;align-items:flex-end;gap:8px}.price-filter label{display:flex;align-items:center;gap:5px}
+.birthday-sort-count{align-items:center;gap:20px}.birthday-sort-count p{margin:0;white-space:nowrap;font-size:14px;color:#71656d}
+.birthday-products[hidden],.birthday-toolbar[hidden]{display:none}
+@media(max-width:760px){.birthday-toolbar{align-items:flex-start;flex-direction:column;padding-inline:22px}.birthday-filters{gap:12px}.birthday-sort-count{width:100%;justify-content:space-between}}
