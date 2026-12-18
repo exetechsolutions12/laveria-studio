@@ -10685,3 +10685,20 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 .cart-drawer-continue{min-height:48px;border:1px solid #d8c6c8;background:transparent;color:#302632;font:600 14px var(--sans,Arial);cursor:pointer}
 body.cart-drawer-open{overflow:hidden}
 @media(max-width:480px){.cart-drawer-header,.cart-drawer-body{padding-left:20px;padding-right:20px}.cart-drawer-footer{padding:16px 20px 22px}.cart-drawer-item{grid-template-columns:88px minmax(0,1fr);gap:13px}.cart-drawer-item img{width:88px;height:88px}.cart-line{grid-template-columns:96px minmax(0,1fr)!important;gap:14px!important}.cart-line-image{max-width:96px!important}}
+
+/* Refined Birthday filter bar */
+.birthday-toolbar{max-width:none;margin:0;padding:26px clamp(24px,5vw,88px);border-block:1px solid #e8dfdb;background:#fffdfa;display:flex;align-items:center;justify-content:space-between;gap:34px}
+.birthday-filters{display:flex;align-items:flex-end;gap:clamp(14px,2.2vw,34px)}
+.birthday-toolbar label{display:grid;gap:8px;color:#584d54;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.birthday-toolbar select,.birthday-toolbar input{height:44px;min-height:44px;border:1px solid #e3d8d4;background:#fff;color:#302632;padding:0 14px;font:500 14px var(--sans);letter-spacing:0;text-transform:none;transition:border-color .18s,box-shadow .18s}
+.birthday-toolbar select{min-width:152px;padding-right:38px}
+.birthday-toolbar select:focus,.birthday-toolbar input:focus{outline:none;border-color:#783b49;box-shadow:0 0 0 3px #783b4918}
+.price-filter{display:flex;align-items:flex-end;gap:8px;border:0;padding:0;margin:0}
+.price-filter legend{padding:0;margin:0 0 8px;color:#584d54;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.price-filter label{display:flex;align-items:center;gap:6px;color:#786873;font-size:13px;letter-spacing:0;text-transform:none}
+.birthday-toolbar input{width:78px;padding:0 10px}
+.birthday-sort-count{display:flex;align-items:flex-end;gap:18px;flex-shrink:0}
+.birthday-sort-count label select{min-width:185px}
+.birthday-sort-count p{margin:0 0 12px;padding-left:18px;border-left:1px solid #e3d8d4;color:#786873;font-size:13px;white-space:nowrap}
+@media(max-width:1100px){.birthday-toolbar{align-items:flex-start;flex-direction:column;gap:20px}.birthday-filters{width:100%;flex-wrap:wrap}.birthday-sort-count{width:100%;justify-content:space-between}.birthday-sort-count p{margin-bottom:12px}}
+@media(max-width:620px){.birthday-toolbar{padding:20px}.birthday-filters{display:grid;grid-template-columns:1fr 1fr;gap:14px}.birthday-filters>label select{min-width:0;width:100%}.price-filter{grid-column:1/-1}.birthday-sort-count{gap:12px}.birthday-sort-count label{flex:1}.birthday-sort-count label select{width:100%;min-width:0}.birthday-sort-count p{font-size:12px;padding-left:12px}}
