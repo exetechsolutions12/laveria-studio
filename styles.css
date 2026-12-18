@@ -10567,3 +10567,14 @@ a{color:inherit}img{max-width:100%}.announcement{min-height:34px;background:var(
 
 .site-header .main-nav .nav-dropdown-menu .mega-group{min-width:0}
 .site-header .main-nav .nav-dropdown-menu .mega-group h3{color:#302632!important;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+ 
+/* Align every navigation label at the same visual height */
+@media(min-width:641px){.site-header .main-nav>*{top:0!important}.site-header .main-nav>a,.site-header .main-nav .nav-dropdown-toggle{position:relative;top:10px!important}}
+
+/* Centre and enlarge the page-end personalisation prompt */
+.personalisation-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#302632;color:#ead9dc;padding:76px 24px;gap:0}
+.personalisation-cta .eyebrow{color:#ead9dc;font-size:10px;letter-spacing:.18em;margin:0 0 15px}
+.personalisation-cta h2{font:800 clamp(36px,5vw,58px)/1.05 var(--sans);letter-spacing:-.055em;color:#ead9dc;margin:0 0 28px;max-width:900px}
+.personalisation-cta .button{background:#ead9dc;color:#302632;padding:17px 24px;font-size:11px}
+.personalisation-cta .button:hover{background:#fffdfa}
+@media(max-width:640px){.personalisation-cta{padding:54px 22px}.personalisation-cta h2{font-size:34px}}
