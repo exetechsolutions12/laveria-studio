@@ -86,7 +86,7 @@ function saveCart(cart) {
   document.querySelectorAll(".bag-link span").forEach((el) => { el.textContent = String(count); });
 }
 document.querySelectorAll(".bag-link").forEach((link) => { link.href = "cart.html"; });
-function getBirthdayCardImage(productId) { const images={ "birthday-cake-cocktail":"assets/images/birthday-cake-cocktail-envelope.jpg","birthday-floral-jug":"assets/images/birthday-floral-jug-envelope.svg","birthday-strawberry-cocktail":"assets/images/birthday-strawberry-cocktail-envelope.svg","birthday-pink-bouquet":"assets/images/birthday-pink-bouquet-envelope.svg","birthday-berry-cake":"assets/images/birthday-berry-cake-envelope.svg" }; return images[productId] || "assets/images/birthday-books-envelope.jpg"; }
+function getBirthdayCardImage(productId) { const images={ "birthday-cake-cocktail":"assets/images/birthday-cake-cocktail-envelope.jpg","birthday-floral-jug":"assets/images/birthday-floral-jug-front.svg","birthday-strawberry-cocktail":"assets/images/birthday-strawberry-cocktail-front.svg","birthday-pink-bouquet":"assets/images/birthday-pink-bouquet-front.svg","birthday-berry-cake":"assets/images/birthday-berry-cake-front.svg" }; return images[productId] || "assets/images/birthday-books-envelope.jpg"; }
 function ensureCartDrawer() {
   let overlay=document.querySelector("#cart-drawer-overlay");
   if(overlay) return overlay;
