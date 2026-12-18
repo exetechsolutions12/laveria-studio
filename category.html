@@ -88,7 +88,7 @@ if(selectedCategory==="gc-birthday") {
     sorted.forEach(card=>grid.append(card));
     count.textContent=all.filter(card=>!card.hidden).length+" / "+all.length+" products";
   };
-  filters.forEach(filter=>filter.addEventListener("input",updateBirthdayProducts));
+  filters.forEach(filter=>{filter.addEventListener("input",updateBirthdayProducts);filter.addEventListener("change",updateBirthdayProducts);});
   sort.addEventListener("change",updateBirthdayProducts);
   updateBirthdayProducts();
 }
