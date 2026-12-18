@@ -87,6 +87,38 @@ function saveCart(cart) {
 }
 document.querySelectorAll(".bag-link").forEach((link) => { link.href = "cart.html"; });
 function getBirthdayCardImage(productId) { return productId === "birthday-cake-cocktail" ? "assets/images/birthday-cake-cocktail-envelope.jpg" : "assets/images/birthday-books-envelope.jpg"; }
+function ensureCartDrawer() {
+  let overlay=document.querySelector("#cart-drawer-overlay");
+  if(overlay) return overlay;
+  overlay=document.createElement("div");
+  overlay.id="cart-drawer-overlay";
+  overlay.className="cart-drawer-overlay";
+  overlay.hidden=true;
+  overlay.innerHTML='<aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" tabindex="-1"><header class="cart-drawer-header"><h2 id="cart-drawer-title">Your bag</h2><button type="button" class="cart-drawer-close" aria-label="Close bag">×</button></header><div class="cart-drawer-body"><p class="cart-drawer-added">Added to your bag</p><div class="cart-drawer-items"></div></div><footer class="cart-drawer-footer"><a class="button button-dark cart-drawer-view" href="cart.html">View bag</a><button class="cart-drawer-continue" type="button">Continue shopping</button></footer></aside>';
+  document.body.append(overlay);
+  const close=()=>{overlay.hidden=true;document.body.classList.remove("cart-drawer-open");};
+  overlay.querySelector(".cart-drawer-close").addEventListener("click",close);
+  overlay.querySelector(".cart-drawer-continue").addEventListener("click",close);
+  overlay.querySelector(".cart-drawer-view").addEventListener("click",close);
+  overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!overlay.hidden)close();});
+  return overlay;
+}
+function showCartDrawer(productId, personalisation="", insideMessage="") {
+  const cart=readCart();
+  const added=cart.find(item=>item.id===productId&&item.personalisation===personalisation&&(item.insideMessage||"")===insideMessage);
+  if(!added)return;
+  const overlay=ensureCartDrawer();
+  overlay.querySelector(".cart-drawer-added").textContent=added.name+" added to your bag";
+  overlay.querySelector(".cart-drawer-items").innerHTML=cart.map(item=>{
+    const title=escapeCartText(item.name);
+    const image=escapeCartText(item.image||getBirthdayCardImage(item.id));
+    return '<article class="cart-drawer-item"><img src="'+image+'" alt="'+title+'"><div><h3>'+title+'</h3><p>Quantity: '+Number(item.quantity||1)+'</p><p>Receiver / front name: '+(item.personalisation?escapeCartText(item.personalisation):"Not provided")+'</p><p>Inside message: '+(item.insideMessage?escapeCartText(item.insideMessage).replace(/\\n/g,"<br>"):"None")+'</p></div></article>';
+  }).join("");
+  overlay.hidden=false;
+  document.body.classList.add("cart-drawer-open");
+  overlay.querySelector(".cart-drawer-close").focus();
+}
 function addBirthdayCard(quantity, personalisation, productId="birthday-books-card", productName="Personalised Birthday Card", insideMessage="") {
   const cart = readCart();
   const existing = cart.find((item) => item.id === productId && item.personalisation === personalisation && (item.insideMessage || "") === insideMessage);
@@ -99,6 +131,7 @@ document.querySelectorAll("[data-add-product], [data-add-birthday-card]").forEac
     addBirthdayCard(1, "", button.dataset.productId || "birthday-books-card", button.dataset.productName || "Personalised Birthday Card", "");
     const feedback=button.parentElement.querySelector(".cart-feedback");
     if(feedback) feedback.textContent="Added to your bag.";
+    showCartDrawer(button.dataset.productId || "birthday-books-card", "", "");
   });
 });
 document.querySelectorAll(".product-cart-form").forEach((cartForm)=>{
@@ -116,6 +149,7 @@ document.querySelectorAll(".product-cart-form").forEach((cartForm)=>{
     const insideMessage=cartForm.querySelector('[name="insideMessage"]').value;
     if(!name){cartForm.querySelector('[name="personalisation"]').focus();return;}
     addBirthdayCard(quantity,name,cartForm.dataset.productId||"birthday-books-card",cartForm.dataset.productName||"Personalised Birthday Card",insideMessage);
+    showCartDrawer(cartForm.dataset.productId||"birthday-books-card",name,insideMessage);
     cartForm.querySelector(".cart-feedback").textContent=quantity===1?"Added to your bag.":quantity+" added to your bag.";
   });
 });
@@ -130,7 +164,7 @@ if(cartContents){
     cartContents.innerHTML=cart.map((item,index)=>{
       const image=escapeCartText(item.image||getBirthdayCardImage(item.id));
       const name=escapeCartText(item.name);
-      return '<article class="cart-line"><img class="cart-line-image" src="'+image+'" alt="'+name+'"><div class="cart-line-details"><h2>'+name+'</h2><p>Quantity: '+Number(item.quantity||1)+'</p>'+(item.personalisation?'<p>Receiver / front name: '+escapeCartText(item.personalisation)+'</p>':'<p>Receiver / front name: Not provided</p>')+(item.insideMessage?'<p>Inside message: '+escapeCartText(item.insideMessage).replace(/\n/g,"<br>")+'</p>':'<p>Inside message: None</p>')+'<button class="cart-remove" type="button" data-remove-item="'+index+'">Remove</button></div></article>';
+      return '<article class="cart-line" style="display:grid;grid-template-columns:minmax(96px,140px) minmax(0,1fr);gap:24px;align-items:start;padding:24px 0;border-bottom:1px solid #e5d9d5"><img class="cart-line-image" style="display:block;width:100%;max-width:140px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px" src="'+image+'" alt="'+name+'"><div class="cart-line-details"><h2>'+name+'</h2><p>Quantity: '+Number(item.quantity||1)+'</p>'+(item.personalisation?'<p>Receiver / front name: '+escapeCartText(item.personalisation)+'</p>':'<p>Receiver / front name: Not provided</p>')+(item.insideMessage?'<p>Inside message: '+escapeCartText(item.insideMessage).replace(/\n/g,"<br>")+'</p>':'<p>Inside message: None</p>')+'<button class="cart-remove" type="button" data-remove-item="'+index+'">Remove</button></div></article>';
     }).join("");
     cartContents.querySelectorAll("[data-remove-item]").forEach((button)=>button.addEventListener("click",()=>{
       const next=readCart();next.splice(Number(button.dataset.removeItem),1);saveCart(next);location.reload();
