@@ -5,8 +5,25 @@
 <main>
 <section class="content-page-hero category-page-hero"><h1 id="category-title">Collection</h1></section>
 
+<section class="birthday-toolbar" id="birthday-toolbar" hidden aria-label="Filter and sort birthday cards">
+  <div class="birthday-filters">
+    <label>Recipient
+      <select data-birthday-filter="recipient"><option value="">All recipients</option><option value="her">For her</option><option value="him">For him</option><option value="children">Children</option><option value="general">General</option></select>
+    </label>
+    <fieldset class="price-filter"><legend>Price</legend><label>£ <input type="number" min="0" step="0.01" placeholder="Min" data-birthday-filter="price-min" aria-label="Minimum price"></label><label>to £ <input type="number" min="0" step="0.01" placeholder="Max" data-birthday-filter="price-max" aria-label="Maximum price"></label></fieldset>
+    <label>Availability
+      <select data-birthday-filter="availability"><option value="">Any availability</option><option value="available">Available</option><option value="unavailable">Sold out</option></select>
+    </label>
+    <label>Personalisation
+      <select data-birthday-filter="personalisation"><option value="">Any</option><option value="yes">Personalised</option><option value="no">Not personalised</option></select>
+    </label>
+  </div>
+  <div class="birthday-sort-count"><label>Sort by
+    <select id="birthday-sort"><option value="featured">Featured</option><option value="relevant">Most relevant</option><option value="best-selling">Best selling</option><option value="az">Alphabetically, A–Z</option><option value="za">Alphabetically, Z–A</option><option value="price-low">Price, low to high</option><option value="price-high">Price, high to low</option><option value="date-old">Date, old to new</option><option value="date-new">Date, new to old</option></select>
+  </label><p id="birthday-product-count" aria-live="polite">2 / 2 products</p></div>
+</section>
 <section class="birthday-products" id="birthday-products" hidden aria-label="Birthday cards">
-<article class="birthday-product-card">
+<article class="birthday-product-card" data-recipient="her" data-price="" data-availability="available" data-personalisation="yes" data-featured-order="1" data-sales="0" data-date="">
 <a class="birthday-product-link" href="birthday-card.html" aria-label="View Personalised Birthday Card">
 <img src="assets/images/birthday-books-envelope.jpg" alt="Personalised birthday card with flowers, books, coffee and a candle">
 <h2>Personalised Birthday Card</h2>
@@ -14,7 +31,7 @@
 <button class="button button-dark add-to-cart" type="button" data-add-birthday-card>Add to cart</button>
 <p class="cart-feedback" aria-live="polite"></p>
 </article>
-<article class="birthday-product-card">
+<article class="birthday-product-card" data-recipient="her" data-price="" data-availability="available" data-personalisation="yes" data-featured-order="2" data-sales="0" data-date="">
 <a class="birthday-product-link" href="birthday-card-cake-cocktail.html" aria-label="View Personalised Cake and Cocktail Birthday Card">
 <img src="assets/images/birthday-cake-cocktail-envelope.jpg" alt="Personalised birthday card with a cake, cocktail and blue bow">
 <h2>Personalised Cake &amp; Cocktail Birthday Card</h2></a>
@@ -31,6 +48,49 @@ const selectedCategory=new URLSearchParams(location.search).get("category");
 const category=categoryCatalog[selectedCategory]||categoryCatalog["gc-birthday"];
 document.title=category.title+" | Laveria Studio";
 document.querySelector("#category-title").textContent=category.title;
-if(selectedCategory==="gc-birthday") document.querySelector("#birthday-products").hidden=false;
+if(selectedCategory==="gc-birthday") {
+  document.querySelector("#birthday-products").hidden=false;
+  document.querySelector("#birthday-toolbar").hidden=false;
+  const grid=document.querySelector("#birthday-products");
+  const cards=()=>[...grid.querySelectorAll(".birthday-product-card")];
+  const filters=[...document.querySelectorAll("[data-birthday-filter]")];
+  const sort=document.querySelector("#birthday-sort");
+  const count=document.querySelector("#birthday-product-count");
+  const updateBirthdayProducts=()=>{
+    const all=cards();
+    const min=Number(document.querySelector('[data-birthday-filter="price-min"]').value);
+    const max=Number(document.querySelector('[data-birthday-filter="price-max"]').value);
+    all.forEach(card=>{
+      const price=Number(card.dataset.price);
+      const visible=
+        (!document.querySelector('[data-birthday-filter="recipient"]').value || card.dataset.recipient===document.querySelector('[data-birthday-filter="recipient"]').value) &&
+        (!document.querySelector('[data-birthday-filter="availability"]').value || card.dataset.availability===document.querySelector('[data-birthday-filter="availability"]').value) &&
+        (!document.querySelector('[data-birthday-filter="personalisation"]').value || card.dataset.personalisation===document.querySelector('[data-birthday-filter="personalisation"]').value) &&
+        (!document.querySelector('[data-birthday-filter="price-min"]').value || (card.dataset.price!=="" && price>=min)) &&
+        (!document.querySelector('[data-birthday-filter="price-max"]').value || (card.dataset.price!=="" && price<=max));
+      card.hidden=!visible;
+    });
+    const mode=sort.value;
+    const sorted=[...all].sort((a,b)=>{
+      if(mode==="az") return a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent);
+      if(mode==="za") return b.querySelector("h2").textContent.localeCompare(a.querySelector("h2").textContent);
+      if(mode==="price-low" || mode==="price-high") {
+        const ap=a.dataset.price===""?Infinity:Number(a.dataset.price), bp=b.dataset.price===""?Infinity:Number(b.dataset.price);
+        return (mode==="price-low"?ap-bp:bp-ap) || Number(a.dataset.featuredOrder)-Number(b.dataset.featuredOrder);
+      }
+      if(mode==="date-old" || mode==="date-new") {
+        const ad=a.dataset.date||"9999", bd=b.dataset.date||"9999";
+        return (mode==="date-old"?ad.localeCompare(bd):bd.localeCompare(ad)) || Number(a.dataset.featuredOrder)-Number(b.dataset.featuredOrder);
+      }
+      if(mode==="best-selling") return Number(b.dataset.sales||0)-Number(a.dataset.sales||0) || Number(a.dataset.featuredOrder)-Number(b.dataset.featuredOrder);
+      return Number(a.dataset.featuredOrder)-Number(b.dataset.featuredOrder);
+    });
+    sorted.forEach(card=>grid.append(card));
+    count.textContent=all.filter(card=>!card.hidden).length+" / "+all.length+" products";
+  };
+  filters.forEach(filter=>filter.addEventListener("input",updateBirthdayProducts));
+  sort.addEventListener("change",updateBirthdayProducts);
+  updateBirthdayProducts();
+}
 </script>
 </body></html>
