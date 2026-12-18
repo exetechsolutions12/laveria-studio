@@ -17,8 +17,21 @@
 <div class="product-copy">
 <p class="eyebrow">A PERSONAL TOUCH</p>
 <h1>Personalised Birthday Card</h1>
-<p>A cosy birthday design with flowers, books, coffee and a candle. Personalise the name on the front and add your own message.</p>
-<a class="button button-dark" href="contact.html">Ask about this card <span>↗</span></a>
+<p>A cosy birthday design with flowers, books, coffee and a candle. Add a name to personalise the front of the card.</p>
+<form class="product-cart-form" id="birthday-cart-form">
+<label for="card-quantity">Quantity</label>
+<div class="quantity-control"><button type="button" data-quantity-change="-1" aria-label="Decrease quantity">−</button><input id="card-quantity" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-quantity-change="1" aria-label="Increase quantity">+</button></div>
+<label for="card-personalisation">Name to personalise on the front</label>
+<input id="card-personalisation" name="personalisation" type="text" maxlength="50" required placeholder="Enter the name">
+<button class="button button-dark product-add-button" type="submit">Add to cart</button>
+<p class="cart-feedback product-cart-feedback" aria-live="polite"></p>
+</form>
+<section class="product-details">
+<h2>About this card</h2>
+<p>A birthday greeting card featuring a floral bouquet, a stack of books, a coffee cup and a candle. The name on the front can be personalised.</p>
+<h2>Card details</h2>
+<ul><li>Square birthday card design</li><li>Personalised name on the front</li><li>The back features the Laveria Studio logo</li><li>Kraft envelope shown in the product photos</li></ul>
+</section>
 </div>
 </div>
 </main>

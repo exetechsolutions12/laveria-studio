@@ -72,3 +72,61 @@ document.addEventListener("keydown", (event) => {
     });
   }
 });
+
+
+/* Simple local shopping bag for the website preview */
+const CART_STORAGE_KEY = "laveria-cart";
+function readCart() {
+  try { return JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+function saveCart(cart) {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  const count = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  document.querySelectorAll(".bag-link span").forEach((el) => { el.textContent = String(count); });
+}
+document.querySelectorAll(".bag-link").forEach((link) => { link.href = "cart.html"; });
+function addBirthdayCard(quantity, personalisation) {
+  const cart = readCart();
+  const existing = cart.find((item) => item.id === "birthday-books-card" && item.personalisation === personalisation);
+  if (existing) existing.quantity += quantity;
+  else cart.push({id:"birthday-books-card",name:"Personalised Birthday Card",quantity,personalisation});
+  saveCart(cart);
+}
+document.querySelectorAll("[data-add-birthday-card]").forEach((button) => {
+  button.addEventListener("click", () => {
+    addBirthdayCard(1, "");
+    const feedback=button.parentElement.querySelector(".cart-feedback");
+    if(feedback) feedback.textContent="Added to your bag.";
+  });
+});
+const cartForm=document.querySelector("#birthday-cart-form");
+if(cartForm){
+  const quantityInput=cartForm.querySelector('[name="quantity"]');
+  cartForm.querySelectorAll("[data-quantity-change]").forEach((button)=>{
+    button.addEventListener("click",()=>{
+      const next=Math.min(99,Math.max(1,Number(quantityInput.value||1)+Number(button.dataset.quantityChange)));
+      quantityInput.value=String(next);
+    });
+  });
+  cartForm.addEventListener("submit",(event)=>{
+    event.preventDefault();
+    const quantity=Math.min(99,Math.max(1,Number(quantityInput.value||1)));
+    const name=cartForm.querySelector('[name="personalisation"]').value.trim();
+    if(!name){cartForm.querySelector('[name="personalisation"]').focus();return;}
+    addBirthdayCard(quantity,name);
+    cartForm.querySelector(".cart-feedback").textContent=quantity===1?"Added to your bag.":quantity+" added to your bag.";
+  });
+}
+const cartContents=document.querySelector("#cart-contents");
+if(cartContents){
+  const cart=readCart();
+  if(cart.length){
+    cartContents.innerHTML=cart.map((item,index)=>'<article class="cart-line"><h2>'+item.name+'</h2><p>Quantity: '+item.quantity+'</p>'+(item.personalisation?'<p>Name: '+item.personalisation.replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]))+'</p>':'')+'<button class="cart-remove" type="button" data-remove-item="'+index+'">Remove</button></article>').join("");
+    cartContents.querySelectorAll("[data-remove-item]").forEach((button)=>button.addEventListener("click",()=>{
+      const next=readCart();next.splice(Number(button.dataset.removeItem),1);saveCart(next);location.reload();
+    }));
+  }else{
+    cartContents.innerHTML='<p>Your bag is empty.</p><a class="button button-dark" href="category.html?category=gc-birthday">Browse birthday cards</a>';
+  }
+}
