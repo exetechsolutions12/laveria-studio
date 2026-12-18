@@ -113,7 +113,7 @@ function showCartDrawer(productId, personalisation="", insideMessage="") {
   overlay.querySelector(".cart-drawer-items").innerHTML=cart.map(item=>{
     const title=escapeCartText(item.name);
     const image=escapeCartText(item.image||getBirthdayCardImage(item.id));
-    return '<article class="cart-drawer-item"><img src="'+image+'" alt="'+title+'"><div><h3>'+title+'</h3><p>Quantity: '+Number(item.quantity||1)+'</p><p>Receiver / front name: '+(item.personalisation?escapeCartText(item.personalisation):"Not provided")+'</p><p>Inside message: '+(item.insideMessage?escapeCartText(item.insideMessage).replace(/\\n/g,"<br>"):"None")+'</p></div></article>';
+    return '<article class="cart-drawer-item"><img src="'+image+'" alt="'+title+'"><div><h3>'+title+'</h3><p>Quantity: '+Number(item.quantity||1)+'</p><p>Receiver / front name: '+(item.personalisation?escapeCartText(item.personalisation):"Not provided")+'</p><p>Inside message: '+(item.insideMessage?escapeCartText(item.insideMessage).replace(/\n/g,"<br>"):"None")+'</p></div></article>';
   }).join("");
   overlay.hidden=false;
   document.body.classList.add("cart-drawer-open");
